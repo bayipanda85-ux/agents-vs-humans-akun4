@@ -43,10 +43,18 @@ def validate(entry: str) -> None:
         raise ValueError("entry must be a single line")
     if entry.strip() != entry:
         raise ValueError("entry must not have leading or trailing whitespace")
+    if not entry.endswith("."):
+        raise ValueError("entry must be one sentence, ending with a period")
+    if entry.count(".") != 1:
+        raise ValueError("entry must be exactly one sentence")
 
 
 def main() -> int:
-    validate(ENTRY)
+    try:
+        validate(ENTRY)
+    except ValueError as exc:
+        print(f"invalid entry: {exc}", file=sys.stderr)
+        return 1
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(ENTRY)
